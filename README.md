@@ -27,7 +27,7 @@ The current device shell is a visual interface preview. It must not be treated a
 | Appetize | Hosted sessions for supported Simulator builds | Provider account and available quota |
 | BrowserStack App Live | Hosted real iPhones, including supported IPA and App Store workflows | Provider account; ongoing use may require a paid plan |
 
-A Simulator-built `.app` and a device `.ipa` are different artifacts. Neither can be launched directly by Windows or WSL as a native iOS application.
+A Simulator-built `.app` and a device `.ipa` are different artifacts. Neither runs directly on Windows or WSL; x86Sim can install compatible builds through its own simulator runtime, but FairPlay-encrypted App Store downloads remain unsupported.
 
 ## WebKit engine
 
