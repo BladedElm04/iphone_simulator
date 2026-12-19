@@ -50,7 +50,7 @@ The first setup downloads several gigabytes (the upstream README currently descr
 
 ## WSL graphics note
 
-x86Sim's WSL documentation says the default WSL Vulkan stack uses CPU rendering (lavapipe). GPU acceleration requires x86Sim's own Mesa/Dozen build and its documented environment variables. The presence of `/dev/dri` alone does not mean the runtime is using the Intel GPU.
+x86Sim's WSL documentation says the default WSL Vulkan stack uses CPU rendering (lavapipe). GPU acceleration is possible with x86Sim's own Mesa/Dozen build and its documented environment variables; the presence of `/dev/dri` alone does not mean the runtime is using the Intel GPU. Start with the default CPU renderer first, then evaluate Dozen separately if the simulator boots reliably.
 
 Official WSL instructions: https://github.com/x86sim/x86sim/blob/main/docs/USAGE.md
 
@@ -59,7 +59,7 @@ Official WSL instructions: https://github.com/x86sim/x86sim/blob/main/docs/USAGE
 - **x86Sim not found:** verify `command -v x86sim` or set `X86SIM_BIN`.
 - **Hub does not open:** run `x86sim serve --bg` manually, then open `http://127.0.0.1:7380` in Windows.
 - **Setup reports missing dependencies:** use the Setup page or follow the exact package instructions it reports.
-- **Out of memory:** x86Sim needs 8 GB minimum; this computer has less than that available to WSL by default. Increase WSL memory only if Windows has enough physical RAM. Performance may be poor.
+- **Out of memory:** this laptop reports 7.7 GB physical RAM, below x86Sim's stated 8 GB minimum. WSL currently reports about 3.7 GiB total memory, so a device boot may be rejected or the system may swap heavily. Do not assign nearly all physical memory to WSL: Windows also needs RAM. Treat this machine as an experimental best-effort target.
 - **App Store apps:** x86Sim cannot install App Store downloads encrypted with FairPlay. Use compatible development, ad-hoc or enterprise builds.
 
 The hub is a separate upstream application. The iPhone-shaped React preview remains available in this project and is not silently represented as a booted iOS device.
