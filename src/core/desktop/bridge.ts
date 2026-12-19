@@ -1,3 +1,5 @@
+import type { X86SimBridge } from "./x86sim";
+
 export interface WebKitStartOptions {
   userAgent: string;
   width: number;
@@ -32,8 +34,6 @@ export interface WebKitBridge {
   onFrame(listener: (base64Jpeg: string) => void): () => void;
   onState(listener: (state: WebKitState) => void): () => void;
 }
-
-import type { X86SimBridge } from "./x86sim";
 
 declare global {
   interface Window {
