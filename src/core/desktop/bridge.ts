@@ -33,9 +33,11 @@ export interface WebKitBridge {
   onState(listener: (state: WebKitState) => void): () => void;
 }
 
+import type { X86SimBridge } from "./x86sim";
+
 declare global {
   interface Window {
-    desktopRuntime?: { isElectron: boolean; webkit?: WebKitBridge };
+    desktopRuntime?: { isElectron: boolean; webkit?: WebKitBridge; x86sim?: X86SimBridge };
   }
 }
 
