@@ -13,7 +13,7 @@ An open-source, Windows-first desktop client for managing mobile web previews an
 - Safari screen backed by a real WebKit engine (Playwright) in the desktop app, with a clearly labelled Chromium fallback
 - Provider-neutral runtime contracts and capability catalog
 - Optional x86Sim WSL 2 launcher for the upstream Apple Simulator runtime
-- Planned Apple Simulator, Appetize, and BrowserStack integrations
+- Optional x86Sim runtime launcher; cloud and macOS integrations remain planned
 
 The current device shell is a visual interface preview. It must not be treated as a running iOS device. In the Electron desktop app, the Safari screen uses an isolated Chromium webview so websites that block iframe embedding can load. This is not Apple's Safari or WebKit. When running the web-only Vite version in a normal browser, the preview falls back to an iframe and remains subject to iframe restrictions. The runtime catalog reports this distinction and describes the requirements and limitations of each planned execution provider.
 
@@ -22,6 +22,7 @@ The current device shell is a visual interface preview. It must not be treated a
 | Runtime | What it provides | Requirements |
 |---|---|---|
 | Local Web Preview | Responsive website preview | Windows, Linux, or macOS |
+| x86Sim (WSL 2) | Apple Simulator runtimes on Linux, launched through the x86Sim hub | WSL 2, x86Sim AppImage, 8 GB RAM minimum; see [setup guide](docs/X86SIM_WSL.md) |
 | Apple Simulator | Native iOS Simulator app testing | macOS and Xcode |
 | Appetize | Hosted sessions for supported Simulator builds | Provider account and available quota |
 | BrowserStack App Live | Hosted real iPhones, including supported IPA and App Store workflows | Provider account; ongoing use may require a paid plan |
