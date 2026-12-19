@@ -9,6 +9,7 @@ import { SafariApp } from "./features/safari/SafariApp";
 import { SettingsApp } from "./features/settings/SettingsApp";
 import type { SystemSettingsState } from "./features/settings/SettingsApp";
 import { NativeApps, type NativeAppId } from "./features/native/NativeApps";
+import { getX86SimBridge } from "./core/desktop/x86sim";
 
 type AppId = "safari" | "settings" | "photos" | "files" | "phone" | "messages" | "camera" | "music" | "maps";
 
@@ -66,6 +67,23 @@ export default function App() {
   const [appSwitcherOpen, setAppSwitcherOpen] = useState(false);
   const [homePage, setHomePage] = useState(0);
   const [volume, setVolume] = useState(70);
+  const x86simBridge = getX86SimBridge();
+  const [x86simBusy, setX86SimBusy] = useState(false);
+  const [x86simMessage, setX86SimMessage] = useState("");
+
+  const launchX86Sim = async () => {
+    if (!x86simBridge || x86simBusy) return;
+    setX86SimBusy(true);
+    setX86SimMessage("Starting x86Sim hub…");
+    try {
+      const result = await x86simBridge.openHub();
+      setX86SimMessage(result.ok ? "x86Sim hub opened in your browser." : result.error || "Unable to open x86Sim.");
+    } catch (error) {
+      setX86SimMessage(error instanceof Error ? error.message : String(error));
+    } finally {
+      setX86SimBusy(false);
+    }
+  };
   const homeSwipe = useRef<number | null>(null);
   const [recentApps, setRecentApps] = useState<AppId[]>([]);
   const [notificationCenter, setNotificationCenter] = useState(false);
@@ -368,6 +386,12 @@ export default function App() {
           <button className="control-button" onClick={() => setOrientation((value) => value === "portrait" ? "landscape" : "portrait")}><Smartphone size={16} />Rotate Device</button>
           <button className="control-button" onClick={() => { setLocked(!locked); setActiveApp(null); }}><Lock size={16} />{locked ? "Unlock Device" : "Lock Device"}</button>
           <button className="control-button" onClick={() => { setActiveApp(null); setControlCenter(false); setIslandExpanded(false); setLocked(false); }}><AppWindow size={16} />Go to Home Screen</button>
+        </section>
+        <section className="inspector-section"><h3>Real iOS Runtime</h3>
+          <button className="control-button" onClick={() => void launchX86Sim()} disabled={!x86simBridge || x86simBusy}>
+            <Smartphone size={16} />{x86simBusy ? "Starting x86Sim…" : "Launch Real iOS Runtime"}
+          </button>
+          <p>{x86simMessage || (x86simBridge ? "Open the upstream x86Sim hub to download and boot Apple's simulator runtime." : "Available in the Electron desktop app after installing x86Sim inside WSL.")}</p>
         </section>
         <section className="inspector-section"><h3>Runtime Status</h3><div className="runtime-status"><span className="online-dot" />Preview running</div><p>This preview does not boot iOS or execute native iOS apps. Connect a supported runtime to test real applications.</p></section>
         <footer className="inspector-footer"><span>iPhone Simulator</span><span>Build 0.1.0</span></footer>

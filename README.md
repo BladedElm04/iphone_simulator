@@ -2,7 +2,7 @@
 
 An open-source, Windows-first desktop client for managing mobile web previews and real iOS testing environments.
 
-> **Important:** This application does not emulate iOS. Windows and WSL cannot run Apple's official iOS Simulator or execute arbitrary App Store apps locally. Real iOS execution must be delegated to macOS/Xcode, a compatible cloud simulator, or hosted physical iPhones.
+> **Important:** This application does not implement an iOS emulator itself. On Windows, it can launch the separate upstream x86Sim runtime inside WSL 2, which runs Apple Simulator runtimes on Linux. This is not an unrestricted App Store environment: FairPlay-encrypted App Store downloads are not supported.
 
 ## Project status
 
@@ -12,7 +12,8 @@ An open-source, Windows-first desktop client for managing mobile web previews an
 - Interactive home screen, app placeholders, Control Center, and lock-screen preview
 - Safari screen backed by a real WebKit engine (Playwright) in the desktop app, with a clearly labelled Chromium fallback
 - Provider-neutral runtime contracts and capability catalog
-- Planned Apple Simulator, Appetize, and BrowserStack integrations
+- Optional x86Sim WSL 2 launcher for the upstream Apple Simulator runtime
+- Optional x86Sim runtime launcher; cloud and macOS integrations remain planned
 
 The current device shell is a visual interface preview. It must not be treated as a running iOS device. In the Electron desktop app, the Safari screen uses an isolated Chromium webview so websites that block iframe embedding can load. This is not Apple's Safari or WebKit. When running the web-only Vite version in a normal browser, the preview falls back to an iframe and remains subject to iframe restrictions. The runtime catalog reports this distinction and describes the requirements and limitations of each planned execution provider.
 
@@ -21,6 +22,7 @@ The current device shell is a visual interface preview. It must not be treated a
 | Runtime | What it provides | Requirements |
 |---|---|---|
 | Local Web Preview | Responsive website preview | Windows, Linux, or macOS |
+| x86Sim (WSL 2) | Apple Simulator runtimes on Linux, launched through the x86Sim hub | WSL 2, x86Sim AppImage, 8 GB RAM minimum; see [setup guide](docs/X86SIM_WSL.md) |
 | Apple Simulator | Native iOS Simulator app testing | macOS and Xcode |
 | Appetize | Hosted sessions for supported Simulator builds | Provider account and available quota |
 | BrowserStack App Live | Hosted real iPhones, including supported IPA and App Store workflows | Provider account; ongoing use may require a paid plan |
@@ -35,6 +37,10 @@ In the Electron desktop app the Safari screen renders pages with Playwright WebK
 pnpm setup:webkit
 pnpm exec playwright install-deps webkit   # WSL / Linux only
 ```
+
+## Real iOS runtime on Windows
+
+The Electron desktop client can start the x86Sim hub installed inside WSL 2 and open it in the Windows browser. x86Sim downloads simulator runtimes directly from Apple's public catalogue on the user's machine. It is a separate upstream project and is not bundled here. See [x86Sim on WSL 2](docs/X86SIM_WSL.md) for installation, memory, graphics, and licensing notes.
 
 ## Tech stack
 

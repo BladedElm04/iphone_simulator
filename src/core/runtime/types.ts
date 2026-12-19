@@ -4,7 +4,8 @@ export type RuntimeId =
   | "apple-simulator"
   | "appetize"
   | "browserstack"
-  | "touchhle-legacy";
+  | "touchhle-legacy"
+  | "x86sim-local";
 
 export type RuntimeAvailability =
   | "available"

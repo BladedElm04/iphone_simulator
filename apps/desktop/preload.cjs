@@ -10,6 +10,9 @@ function subscribe(channel) {
 
 contextBridge.exposeInMainWorld("desktopRuntime", {
   isElectron: true,
+  x86sim: {
+    openHub: () => ipcRenderer.invoke("x86sim:open-hub")
+  },
   webkit: {
     start: (options) => ipcRenderer.invoke("webkit:start", options),
     stop: () => ipcRenderer.invoke("webkit:stop"),

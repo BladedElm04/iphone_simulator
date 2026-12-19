@@ -1,3 +1,5 @@
+import type { X86SimBridge } from "./x86sim";
+
 export interface WebKitStartOptions {
   userAgent: string;
   width: number;
@@ -35,7 +37,7 @@ export interface WebKitBridge {
 
 declare global {
   interface Window {
-    desktopRuntime?: { isElectron: boolean; webkit?: WebKitBridge };
+    desktopRuntime?: { isElectron: boolean; webkit?: WebKitBridge; x86sim?: X86SimBridge };
   }
 }
 
