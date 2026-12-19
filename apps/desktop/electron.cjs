@@ -71,6 +71,9 @@ async function waitForX86SimHub(url, timeoutMs = 30000) {
 }
 
 async function openX86SimHub() {
+  if (process.platform !== "linux") {
+    throw new Error("Launch this desktop client from the WSL 2 Linux environment. x86Sim is a Linux runtime and cannot be started by the native Windows build.");
+  }
   const binary = resolveX86SimBinary();
   await execFileAsync(binary, ["serve", "--bg"], { timeout: 30000 });
   const url = "http://127.0.0.1:7380";
