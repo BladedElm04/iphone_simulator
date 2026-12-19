@@ -7,7 +7,6 @@ iPhone Simulator is a Windows-first desktop client for managing iOS testing envi
 The Electron application owns the desktop experience. Actual iOS execution is delegated to a compatible runtime:
 
 - **Apple Simulator runtime:** runs on macOS through Xcode.
-- **x86Sim on WSL 2:** optional upstream runtime that runs Apple's Simulator runtimes on Linux using binary translation; this project launches its local hub but does not bundle or modify x86Sim.
 - **Cloud device providers:** remote simulators or real iPhones, subject to provider capabilities and account limits.
 - **Legacy compatibility runtime:** touchHLE can run a limited subset of early 32-bit iPhone OS apps; it is not a modern iOS simulator and does not provide App Store access.
 - **Local web preview:** a responsive interface preview only; it is not an iOS runtime.
@@ -33,7 +32,6 @@ A provider must report unsupported capabilities explicitly. In particular, App S
 | Playwright WebKit | Real WebKit engine with iPhone viewport and touch input | Windows, Linux; not the iOS port |
 | Local Web Preview | Responsive website preview | Windows, Linux, macOS; not native iOS |
 | Apple Simulator | Execute Simulator-compatible builds | macOS + Xcode required |
-| x86Sim (WSL 2) | Run Apple's Simulator runtime on Linux through the upstream x86Sim project | WSL 2, x86Sim AppImage, 8 GB RAM minimum; see docs/X86SIM_WSL.md |
 | Appetize | Hosted iOS Simulator sessions | Provider plan and supported build format apply |
 | BrowserStack App Live | Real-device sessions, App Store and IPA workflows | Cloud account and paid-plan limits may apply |
 | touchHLE | Selected early 32-bit iPhone OS apps | Legacy decrypted app binaries only; not modern iOS or App Store |
