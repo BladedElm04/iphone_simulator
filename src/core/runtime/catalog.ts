@@ -5,6 +5,15 @@ import type {
 
 export const runtimeCatalog: RuntimeDescriptor[] = [
   {
+    id: "x86sim-local",
+    name: "x86Sim (Apple Simulator Runtime on WSL)",
+    description: "Launch the upstream x86Sim hub from WSL 2 to boot Apple's simulator runtimes on Linux.",
+    availability: "not-configured",
+    capabilities: ["simulator-app-install", "touch-input", "keyboard-input", "screenshot", "device-logs", "video-stream"],
+    requirements: ["x86Sim Linux AppImage installed inside WSL 2", "8 GB RAM minimum (16 GB recommended)", "45 GB free disk space for initial runtime setup"],
+    limitation: "This launches the separate upstream x86Sim hub in the Windows browser. FairPlay-encrypted App Store apps are not supported, hardware is simulated, and Apple's simulator license restricts use to Apple-branded computers."
+  },
+  {
     id: "local-web-preview",
     name: "Local Web Preview",
     description: "Preview responsive websites inside the desktop client.",
