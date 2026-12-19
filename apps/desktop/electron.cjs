@@ -1,5 +1,9 @@
 const { app, BrowserWindow, ipcMain, shell, session } = require("electron");
 const path = require("node:path");
+const fs = require("node:fs");
+const { execFile, execFileSync } = require("node:child_process");
+const { promisify } = require("node:util");
+const execFileAsync = promisify(execFile);
 const { createWebKitRuntime } = require("./webkit-runtime.cjs");
 
 let mainWindow = null;
@@ -36,6 +40,58 @@ handle("webkit:forward", () => webkitRuntime.goForward());
 handle("webkit:reload", () => webkitRuntime.reload());
 handle("webkit:resize", (size) => webkitRuntime.resize(size || {}));
 handle("webkit:input", (event) => webkitRuntime.input(event));
+
+function resolveX86SimBinary() {
+  const configured = process.env.X86SIM_BIN;
+  if (configured && fs.existsSync(configured)) return configured;
+  try {
+    const resolved = execFileSync("bash", ["-lc", "command -v x86sim"], {
+      encoding: "utf8",
+      timeout: 5000
+    }).trim();
+    if (resolved) return resolved;
+  } catch {
+    // x86Sim is optional; return a setup hint when it is not installed.
+  }
+  throw new Error("x86Sim was not found. Install its Linux x86_64 AppImage inside WSL and add the x86sim command to PATH, or set X86SIM_BIN to the AppImage path.");
+}
+
+async function waitForX86SimHub(url, timeoutMs = 30000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(1500) });
+      if (response.ok) return;
+    } catch {
+      // The background server may need a few seconds to start.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error("x86Sim was started, but its hub did not respond at http://127.0.0.1:7380 within 30 seconds.");
+}
+
+async function openX86SimHub() {
+  const binary = resolveX86SimBinary();
+  await execFileAsync(binary, ["serve", "--bg"], { timeout: 30000 });
+  const url = "http://127.0.0.1:7380";
+  await waitForX86SimHub(url);
+  const isWsl = process.platform === "linux" && (
+    Boolean(process.env.WSL_DISTRO_NAME) ||
+    (fs.existsSync("/proc/version") && /microsoft/i.test(fs.readFileSync("/proc/version", "utf8")))
+  );
+  if (isWsl) {
+    try {
+      await execFileAsync("cmd.exe", ["/c", "start", "", url], { timeout: 10000, windowsHide: true });
+    } catch {
+      await shell.openExternal(url);
+    }
+  } else {
+    await shell.openExternal(url);
+  }
+  return { url };
+}
+
+handle("x86sim:open-hub", () => openX86SimHub());
 
 function createWindow() {
   const window = new BrowserWindow({
